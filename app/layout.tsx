@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#09090b",
+  themeColor: "#111215",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -38,7 +38,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} dark`}>
-      <body className="min-h-screen bg-[#09090b] text-zinc-100 antialiased font-sans">
+      <body className="min-h-screen bg-[#111215] text-zinc-100 antialiased font-sans">
         {children}
       </body>
     </html>

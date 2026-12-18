@@ -44,6 +44,10 @@ type PeerSessionEvents = {
   onClose?: () => void;
 };
 
+export function hasTurnConfigured(): boolean {
+  return Boolean(process.env.NEXT_PUBLIC_TURN_URL);
+}
+
 function buildIceServers() {
   const servers: RTCIceServer[] = [
     { urls: "stun:stun.l.google.com:19302" },

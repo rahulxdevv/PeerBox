@@ -5,11 +5,17 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "#09090b",
+        background: "#111215",
+        sidebar: "#18191d",
+        card: "#1a1b20",
         surface: {
-          DEFAULT: "#111114",
-          subtle: "#18181b",
-          border: "#27272a",
+          DEFAULT: "#18191d",
+          subtle: "#202229",
+          border: "#262830",
+        },
+        accent: {
+          DEFAULT: "#10b981",
+          hover: "#0ea572",
         },
       },
       fontFamily: {

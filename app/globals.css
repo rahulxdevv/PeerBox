@@ -7,11 +7,11 @@
 }
 
 html {
-  background-color: #09090b;
+  background-color: #111215;
 }
 
 body {
-  background-color: #09090b;
+  background-color: #111215;
   color: #f4f4f5;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
@@ -19,7 +19,7 @@ body {
 }
 
 ::selection {
-  background: #27272a;
+  background: rgba(16, 185, 129, 0.25);
   color: #ffffff;
 }
 

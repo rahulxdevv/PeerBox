@@ -10,6 +10,9 @@ export type FileMetadata = {
   totalChunks: number;
   checksum?: string;
   lastModified?: number;
+  folderName?: string;
+  metadataStripped?: boolean;
+  anonymized?: boolean;
 };
 
 export type FileStartMessage = {
@@ -36,6 +39,8 @@ export type SecureTextMessage = {
   id: string;
   text: string;
   timestamp: number;
+  burnAfterSeconds?: number;
+  sender?: "local" | "remote";
 };
 
 export type PingMessage = {
@@ -86,10 +91,14 @@ export function formatEta(seconds: number | null): string {
   return `${hours}h ${mins % 60}m`;
 }
 
-export async function prepareFileMetadata(file: File): Promise<FileMetadata> {
+export async function prepareFileMetadata(
+  file: File,
+  overrides?: Partial<Pick<FileMetadata, "name" | "folderName" | "metadataStripped" | "anonymized" | "lastModified">>,
+): Promise<FileMetadata> {
   const totalChunks = Math.ceil(file.size / CHUNK_SIZE);
-  const id = `${file.name}-${file.size}-${file.lastModified}-${Math.random().toString(36).slice(2, 7)}`;
-  
+  const displayName = overrides?.name ?? file.name;
+  const id = `${displayName}-${file.size}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+
   // Compute file SHA-256 checksum for integrity check
   let checksum = "";
   try {
@@ -100,13 +109,94 @@ export async function prepareFileMetadata(file: File): Promise<FileMetadata> {
 
   return {
     id,
-    name: file.name,
+    name: displayName,
     size: file.size,
     mime: file.type || "application/octet-stream",
     totalChunks,
     checksum,
-    lastModified: file.lastModified,
+    lastModified: overrides?.lastModified ?? file.lastModified,
+    folderName: overrides?.folderName,
+    metadataStripped: overrides?.metadataStripped,
+    anonymized: overrides?.anonymized,
   };
+}
+
+export type DroppedFileEntry = {
+  file: File;
+  folderName?: string;
+};
+
+type FileSystemEntryLike = {
+  isFile: boolean;
+  isDirectory: boolean;
+  name: string;
+  file?: (success: (file: File) => void, error?: (err: unknown) => void) => void;
+  createReader?: () => {
+    readEntries: (success: (entries: FileSystemEntryLike[]) => void, error?: (err: unknown) => void) => void;
+  };
+};
+
+async function traverseEntry(
+  entry: FileSystemEntryLike,
+  rootFolder?: string,
+): Promise<DroppedFileEntry[]> {
+  if (entry.isFile && entry.file) {
+    return new Promise((resolve) => {
+      entry.file!(
+        (file) => resolve([{ file, folderName: rootFolder }]),
+        () => resolve([]),
+      );
+    });
+  }
+
+  if (entry.isDirectory && entry.createReader) {
+    const reader = entry.createReader();
+    const folder = rootFolder || entry.name;
+    const allEntries: FileSystemEntryLike[] = [];
+
+    const readBatch = (): Promise<FileSystemEntryLike[]> =>
+      new Promise((resolve) => {
+        reader.readEntries(
+          (batch) => resolve(batch),
+          () => resolve([]),
+        );
+      });
+
+    let batch = await readBatch();
+    while (batch.length > 0) {
+      allEntries.push(...batch);
+      batch = await readBatch();
+    }
+
+    const nested = await Promise.all(allEntries.map((child) => traverseEntry(child, folder)));
+    return nested.flat();
+  }
+
+  return [];
+}
+
+/**
+ * Extracts files and optional parent folder names from drag-and-drop DataTransfer.
+ */
+export async function extractFilesFromDrop(dataTransfer: DataTransfer): Promise<DroppedFileEntry[]> {
+  const items = dataTransfer.items;
+  if (items && items.length > 0) {
+    const entries: FileSystemEntryLike[] = [];
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i] as DataTransferItem & { webkitGetAsEntry?: () => FileSystemEntryLike | null };
+      if (typeof item.webkitGetAsEntry === "function") {
+        const entry = item.webkitGetAsEntry();
+        if (entry) entries.push(entry);
+      }
+    }
+    if (entries.length > 0) {
+      const results = await Promise.all(entries.map((entry) => traverseEntry(entry)));
+      const flat = results.flat();
+      if (flat.length > 0) return flat;
+    }
+  }
+
+  return Array.from(dataTransfer.files || []).map((file) => ({ file }));
 }
 
 export function assembleFile(chunks: ArrayBuffer[], mime: string): Blob {

@@ -40,46 +40,46 @@ export default function QRCodeModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="fixed inset-0 bg-black/80" onClick={onClose} />
+      <div className="fixed inset-0 bg-black/75 backdrop-blur-sm" onClick={onClose} />
 
-      <div className="relative w-full max-w-xs rounded-lg border border-zinc-800 bg-[#0c0c0e] p-5 shadow-2xl">
-        <div className="flex items-center justify-between pb-3 border-b border-zinc-800">
+      <div className="relative w-full max-w-xs rounded-2xl border border-[#262830] bg-[#18191d] p-5 shadow-2xl">
+        <div className="flex items-center justify-between pb-3 border-b border-[#262830]">
           <span className="text-xs font-semibold text-zinc-100">
-            Room QR & Link
+            Room QR & Direct Link
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="text-zinc-500 hover:text-zinc-300 transition"
+            className="rounded-md p-1 text-zinc-500 hover:bg-[#23252d] hover:text-zinc-200 transition"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <div className="my-4 flex flex-col items-center">
-          <div className="rounded border border-zinc-800 bg-white p-3">
+          <div className="rounded-xl border border-[#262830] bg-white p-3">
             <QRCodeSVG
               value={shareUrl}
               size={160}
               bgColor="#ffffff"
-              fgColor="#09090b"
+              fgColor="#111215"
               level="M"
             />
           </div>
-          <span className="mt-2 text-[11px] text-zinc-500 font-mono">
-            Scan to join from mobile
+          <span className="mt-2.5 text-[11px] text-zinc-400 font-mono">
+            Scan to join encrypted room
           </span>
         </div>
 
         <div className="space-y-2">
-          <div className="flex items-center justify-between rounded border border-zinc-800 bg-zinc-900/60 p-2 text-xs">
-            <span className="font-mono font-bold tracking-widest text-zinc-100 text-sm">
+          <div className="flex items-center justify-between rounded-xl border border-[#262830] bg-[#131418] p-2.5 text-xs">
+            <span className="font-mono font-bold tracking-[0.18em] text-zinc-100 text-sm">
               {roomCode}
             </span>
             <button
               type="button"
               onClick={copyCode}
-              className="flex items-center gap-1 rounded bg-zinc-800 px-2 py-1 text-[11px] text-zinc-300 hover:bg-zinc-700 transition"
+              className="flex items-center gap-1 rounded-lg bg-[#23252d] px-2.5 py-1 text-[11px] text-zinc-200 hover:bg-[#2b2e38] transition"
             >
               {copiedCode ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
               <span>{copiedCode ? "Copied" : "Copy"}</span>
@@ -89,9 +89,9 @@ export default function QRCodeModal({
           <button
             type="button"
             onClick={copyUrl}
-            className="w-full rounded border border-zinc-800 bg-zinc-900 py-1.5 text-xs text-zinc-300 hover:bg-zinc-800 transition"
+            className="w-full rounded-xl border border-emerald-500/40 bg-emerald-500/10 py-2 text-xs font-medium text-emerald-300 hover:bg-emerald-500/20 transition"
           >
-            {copiedUrl ? "Link copied" : "Copy direct URL"}
+            {copiedUrl ? "Direct link copied" : "Copy direct URL"}
           </button>
         </div>
       </div>
