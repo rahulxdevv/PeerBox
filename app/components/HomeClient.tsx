@@ -163,109 +163,102 @@ export default function HomeClient() {
     Boolean(activeRoomCode);
 
   return (
-    <div className="min-h-screen bg-[#0c0d10] text-zinc-100 flex flex-col font-sans sm:p-4 lg:p-6">
-      <div className="mx-auto flex w-full max-w-[1260px] flex-1 flex-col overflow-hidden bg-[#111215] sm:rounded-2xl sm:border sm:border-[#262830] sm:shadow-2xl">
-        <Navbar
+    <div className="min-h-screen w-full bg-[#111215] text-zinc-100 flex flex-col font-sans">
+      <Navbar
+        connectionState={connectionState}
+        encrypted={isEncrypted}
+        latencyMs={latencyMs}
+        statusMessage={statusMessage}
+        onOpenSecurity={() => setSecurityDrawerOpen(true)}
+      />
+
+      <div className="flex flex-1 flex-col lg:flex-row">
+        <Sidebar
+          mode={mode}
+          onChangeMode={setMode}
           connectionState={connectionState}
           encrypted={isEncrypted}
-          latencyMs={latencyMs}
-          statusMessage={statusMessage}
+          roomCode={activeRoomCode}
+          breakdown={breakdown}
+          totalBytes={totalBytes}
+          notesCount={secretMessages.length}
+          receivedCount={receivedFiles.length}
+          queuedCount={queuedItems.length}
+          hasSessionData={hasSessionData}
           onOpenSecurity={() => setSecurityDrawerOpen(true)}
+          onPrimaryAction={() => {
+            setMode("send");
+            setTimeout(() => sendPanelRef.current?.triggerCreateRoom(), 0);
+          }}
+          onAddFolderAction={() => {
+            setMode("send");
+            setTimeout(() => sendPanelRef.current?.openFolderPicker(), 0);
+          }}
+          onPanicWipe={handlePanicWipe}
         />
 
-        <div className="flex flex-1 flex-col lg:flex-row">
-          <Sidebar
-            mode={mode}
-            onChangeMode={setMode}
-            connectionState={connectionState}
-            encrypted={isEncrypted}
-            roomCode={activeRoomCode}
-            breakdown={breakdown}
-            totalBytes={totalBytes}
-            notesCount={secretMessages.length}
-            receivedCount={receivedFiles.length}
-            queuedCount={queuedItems.length}
-            hasSessionData={hasSessionData}
-            onOpenSecurity={() => setSecurityDrawerOpen(true)}
-            onPrimaryAction={() => {
-              setMode("send");
-              setTimeout(() => sendPanelRef.current?.triggerCreateRoom(), 0);
-            }}
-            onAddFolderAction={() => {
-              setMode("send");
-              setTimeout(() => sendPanelRef.current?.openFolderPicker(), 0);
-            }}
-            onPanicWipe={handlePanicWipe}
-          />
-
-          <main className="flex-1 flex flex-col justify-between p-4 sm:p-6 lg:p-7 overflow-y-auto">
-            <div>
-              <div className={mode === "send" ? "block" : "hidden"}>
-                <SendPanel
-                  ref={sendPanelRef}
-                  sessionRef={sessionRef}
-                  onStateUpdate={handleStateUpdate}
-                  onTextMessage={handleIncomingText}
-                  onQueueChange={handleQueueChange}
-                />
-              </div>
-
-              <div className={mode === "receive" ? "block" : "hidden"}>
-                <ReceivePanel
-                  ref={receivePanelRef}
-                  initialRoomCode={urlRoomCode}
-                  sessionRef={sessionRef}
-                  onStateUpdate={handleStateUpdate}
-                  onTextMessage={handleIncomingText}
-                  onFilesChange={handleReceivedChange}
-                />
-              </div>
-
-              <div className={mode === "text" ? "block" : "hidden"}>
-                <SecureTextPanel
-                  isSecure={isEncrypted}
-                  messages={secretMessages}
-                  onSendMessage={handleSendTextMessage}
-                  onWipeMessages={() => setSecretMessages([])}
-                />
-              </div>
+        <main className="flex-1 flex flex-col justify-between p-4 sm:p-6 lg:p-8 overflow-y-auto">
+          <div>
+            <div className={mode === "send" ? "block" : "hidden"}>
+              <SendPanel
+                ref={sendPanelRef}
+                sessionRef={sessionRef}
+                onStateUpdate={handleStateUpdate}
+                onTextMessage={handleIncomingText}
+                onQueueChange={handleQueueChange}
+              />
             </div>
 
-            {/* Technical Specs & Footer */}
-            <footer className="mt-10 pt-5 border-t border-[#22242c] text-[11px] text-zinc-500">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono">
-                  <span>ECDH P-256</span>
-                  <span className="text-zinc-700">·</span>
-                  <span>AES-256-GCM</span>
-                  <span className="text-zinc-700">·</span>
-                  <span>WebRTC DataChannel</span>
-                  <span className="text-zinc-700">·</span>
-                  <span>SHA-256 integrity</span>
-                </div>
+            <div className={mode === "receive" ? "block" : "hidden"}>
+              <ReceivePanel
+                ref={receivePanelRef}
+                initialRoomCode={urlRoomCode}
+                sessionRef={sessionRef}
+                onStateUpdate={handleStateUpdate}
+                onTextMessage={handleIncomingText}
+                onFilesChange={handleReceivedChange}
+              />
+            </div>
 
-                <div className="flex items-center gap-2 font-mono">
-                  <button
-                    type="button"
-                    onClick={() => setSecurityDrawerOpen(true)}
-                    className="text-zinc-400 hover:text-emerald-300 transition underline underline-offset-4"
-                  >
-                    Verify session keys
-                  </button>
-                  <span className="text-zinc-700">·</span>
-                  <a
-                    href="https://github.com/rahulxdevv/PeerBox"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-zinc-400 hover:text-zinc-100 transition"
-                  >
-                    rahulxdevv/PeerBox
-                  </a>
-                </div>
+            <div className={mode === "text" ? "block" : "hidden"}>
+              <SecureTextPanel
+                isSecure={isEncrypted}
+                messages={secretMessages}
+                onSendMessage={handleSendTextMessage}
+                onWipeMessages={() => setSecretMessages([])}
+              />
+            </div>
+          </div>
+
+          <footer className="mt-10 pt-4 text-[11px] text-zinc-500">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono">
+                <span>ECDH P-256</span>
+                <span>AES-256-GCM</span>
+                <span>WebRTC DataChannel</span>
+                <span>SHA-256 integrity</span>
               </div>
-            </footer>
-          </main>
-        </div>
+
+              <div className="flex items-center gap-4 font-mono">
+                <button
+                  type="button"
+                  onClick={() => setSecurityDrawerOpen(true)}
+                  className="text-zinc-400 hover:text-emerald-300 transition underline underline-offset-4"
+                >
+                  Verify session keys
+                </button>
+                <a
+                  href="https://github.com/rahulxdevv/PeerBox"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-zinc-400 hover:text-zinc-100 transition"
+                >
+                  rahulxdevv/PeerBox
+                </a>
+              </div>
+            </div>
+          </footer>
+        </main>
       </div>
 
       <SecurityDrawer

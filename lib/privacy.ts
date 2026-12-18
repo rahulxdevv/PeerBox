@@ -3,9 +3,8 @@ export type FileCategory = "photos" | "video" | "docs" | "other";
 export type PreviewVariant = "doc" | "sheet" | "slide" | "media" | "code";
 
 export type FileBadgeInfo = {
-  code: string;
-  bgClass: string;
-  textClass: string;
+  kind: "doc" | "sheet" | "slide" | "pdf" | "text" | "image" | "video" | "audio" | "code" | "file";
+  colorClass: string;
   category: FileCategory;
   preview: PreviewVariant;
   extension: string;
@@ -52,9 +51,8 @@ export function getFileBadgeInfo(fileName: string, mime = ""): FileBadgeInfo {
 
   if (ext === "doc" || ext === "docx" || ext === "rtf" || ext === "odt") {
     return {
-      code: "W",
-      bgClass: "bg-blue-500/90",
-      textClass: "text-white",
+      kind: "doc",
+      colorClass: "text-blue-400",
       category: "docs",
       preview: "doc",
       extension: ext ? `.${ext}` : "",
@@ -62,9 +60,8 @@ export function getFileBadgeInfo(fileName: string, mime = ""): FileBadgeInfo {
   }
   if (SHEET_EXTS.has(ext)) {
     return {
-      code: "X",
-      bgClass: "bg-emerald-600/90",
-      textClass: "text-white",
+      kind: "sheet",
+      colorClass: "text-emerald-400",
       category: "docs",
       preview: "sheet",
       extension: ext ? `.${ext}` : "",
@@ -72,9 +69,8 @@ export function getFileBadgeInfo(fileName: string, mime = ""): FileBadgeInfo {
   }
   if (SLIDE_EXTS.has(ext)) {
     return {
-      code: "P",
-      bgClass: "bg-orange-500/90",
-      textClass: "text-white",
+      kind: "slide",
+      colorClass: "text-orange-400",
       category: "docs",
       preview: "slide",
       extension: ext ? `.${ext}` : "",
@@ -82,9 +78,8 @@ export function getFileBadgeInfo(fileName: string, mime = ""): FileBadgeInfo {
   }
   if (ext === "pdf") {
     return {
-      code: "PDF",
-      bgClass: "bg-rose-500/90",
-      textClass: "text-white",
+      kind: "pdf",
+      colorClass: "text-rose-400",
       category: "docs",
       preview: "doc",
       extension: ".pdf",
@@ -92,9 +87,8 @@ export function getFileBadgeInfo(fileName: string, mime = ""): FileBadgeInfo {
   }
   if (ext === "txt" || ext === "md") {
     return {
-      code: "TXT",
-      bgClass: "bg-rose-400/90",
-      textClass: "text-zinc-950",
+      kind: "text",
+      colorClass: "text-rose-300",
       category: "docs",
       preview: "doc",
       extension: `.${ext}`,
@@ -102,9 +96,8 @@ export function getFileBadgeInfo(fileName: string, mime = ""): FileBadgeInfo {
   }
   if (category === "photos") {
     return {
-      code: "IMG",
-      bgClass: "bg-violet-500/90",
-      textClass: "text-white",
+      kind: "image",
+      colorClass: "text-violet-400",
       category: "photos",
       preview: "media",
       extension: ext ? `.${ext}` : "",
@@ -112,9 +105,8 @@ export function getFileBadgeInfo(fileName: string, mime = ""): FileBadgeInfo {
   }
   if (category === "video") {
     return {
-      code: mime.startsWith("audio/") ? "AUD" : "VID",
-      bgClass: "bg-amber-400/95",
-      textClass: "text-zinc-950",
+      kind: mime.startsWith("audio/") ? "audio" : "video",
+      colorClass: "text-amber-400",
       category: "video",
       preview: "media",
       extension: ext ? `.${ext}` : "",
@@ -122,9 +114,8 @@ export function getFileBadgeInfo(fileName: string, mime = ""): FileBadgeInfo {
   }
   if (CODE_EXTS.has(ext)) {
     return {
-      code: ext.slice(0, 3).toUpperCase(),
-      bgClass: "bg-teal-500/90",
-      textClass: "text-zinc-950",
+      kind: "code",
+      colorClass: "text-teal-400",
       category: "other",
       preview: "code",
       extension: `.${ext}`,
@@ -132,9 +123,8 @@ export function getFileBadgeInfo(fileName: string, mime = ""): FileBadgeInfo {
   }
 
   return {
-    code: ext ? ext.slice(0, 3).toUpperCase() : "BIN",
-    bgClass: "bg-emerald-500/85",
-    textClass: "text-zinc-950",
+    kind: "file",
+    colorClass: "text-emerald-400",
     category: "other",
     preview: "code",
     extension: ext ? `.${ext}` : "",
@@ -143,12 +133,20 @@ export function getFileBadgeInfo(fileName: string, mime = ""): FileBadgeInfo {
 
 export const CATEGORY_META: Record<
   FileCategory,
-  { label: string; accentColor: string; dotClass: string; tabClass: string; ringClass: string }
+  {
+    label: string;
+    accentColor: string;
+    dotClass: string;
+    iconClass: string;
+    tabClass: string;
+    ringClass: string;
+  }
 > = {
   photos: {
     label: "Photos",
     accentColor: "#8b5cf6",
     dotClass: "bg-violet-500",
+    iconClass: "text-violet-400",
     tabClass: "bg-violet-500",
     ringClass: "border-violet-500/40",
   },
@@ -156,6 +154,7 @@ export const CATEGORY_META: Record<
     label: "Video",
     accentColor: "#f59e0b",
     dotClass: "bg-amber-400",
+    iconClass: "text-amber-400",
     tabClass: "bg-amber-400",
     ringClass: "border-amber-400/40",
   },
@@ -163,6 +162,7 @@ export const CATEGORY_META: Record<
     label: "Docs",
     accentColor: "#f43f5e",
     dotClass: "bg-rose-500",
+    iconClass: "text-rose-400",
     tabClass: "bg-rose-500",
     ringClass: "border-rose-500/40",
   },
@@ -170,6 +170,7 @@ export const CATEGORY_META: Record<
     label: "Other",
     accentColor: "#10b981",
     dotClass: "bg-emerald-500",
+    iconClass: "text-emerald-400",
     tabClass: "bg-emerald-500",
     ringClass: "border-emerald-500/40",
   },

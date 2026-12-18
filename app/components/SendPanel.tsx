@@ -642,7 +642,7 @@ const SendPanel = forwardRef<SendPanelHandle, SendPanelProps>(function SendPanel
 
       {/* Privacy & Security Controls Bar */}
       {items.length > 0 && !roomCode && (
-        <div className="rounded-2xl border border-[#262830] bg-[#18191e] p-4 space-y-3">
+        <div className="rounded-2xl bg-[#18191e] p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-emerald-400" />
@@ -743,7 +743,7 @@ const SendPanel = forwardRef<SendPanelHandle, SendPanelProps>(function SendPanel
 
       {/* Active Room Card & Optional SAS Verification Gate */}
       {roomCode && (
-        <div className="rounded-2xl border border-[#262830] bg-[#18191e] p-4 space-y-3">
+        <div className="rounded-2xl bg-[#18191e] p-4 space-y-3">
           <div className="flex items-center justify-between text-xs">
             <span className="text-zinc-400">Share this room code or link with receiver</span>
             <button
@@ -888,7 +888,7 @@ const SendPanel = forwardRef<SendPanelHandle, SendPanelProps>(function SendPanel
               )}
             </div>
 
-            <div className="flex items-center gap-1 rounded-lg bg-[#18191d] p-1 border border-[#262830]">
+            <div className="flex items-center gap-1 rounded-lg bg-[#18191d] p-1">
               <button
                 type="button"
                 onClick={() => setFoldersView("grid")}
@@ -919,7 +919,7 @@ const SendPanel = forwardRef<SendPanelHandle, SendPanelProps>(function SendPanel
           <div
             className={
               foldersView === "grid"
-                ? "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
+                ? "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
                 : "space-y-2"
             }
           >
@@ -978,11 +978,11 @@ const SendPanel = forwardRef<SendPanelHandle, SendPanelProps>(function SendPanel
         </div>
 
         {visibleItems.length === 0 ? (
-          <div className="rounded-2xl border border-[#262830] bg-[#16171c] px-4 py-10 text-center">
+          <div className="rounded-2xl bg-[#16171c] px-4 py-10 text-center">
             <p className="text-xs text-zinc-400">
               No files queued yet. Drop files or folders above to start an encrypted P2P transfer.
             </p>
-            <p className="mt-1 text-[11px] font-mono text-zinc-500">
+            <p className="mt-1.5 text-[11px] font-mono text-zinc-500">
               ECDH P-256 · AES-256-GCM · Client-side EXIF strip · Zero server storage
             </p>
           </div>
@@ -990,7 +990,7 @@ const SendPanel = forwardRef<SendPanelHandle, SendPanelProps>(function SendPanel
           <div
             className={
               filesView === "grid"
-                ? "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
+                ? "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
                 : "space-y-2"
             }
           >

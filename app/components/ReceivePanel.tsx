@@ -387,7 +387,7 @@ const ReceivePanel = forwardRef<ReceivePanelHandle, ReceivePanelProps>(function 
   return (
     <div className="space-y-6">
       {/* Join Room Card */}
-      <div className="rounded-2xl border border-[#262830] bg-[#18191e] p-5 space-y-4">
+      <div className="rounded-2xl bg-[#18191e] p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-sm font-medium text-zinc-100">Join encrypted room</h2>
@@ -486,7 +486,7 @@ const ReceivePanel = forwardRef<ReceivePanelHandle, ReceivePanelProps>(function 
               )}
             </div>
 
-            <div className="flex items-center gap-1 rounded-lg bg-[#18191d] p-1 border border-[#262830]">
+            <div className="flex items-center gap-1 rounded-lg bg-[#18191d] p-1">
               <button
                 type="button"
                 onClick={() => setFoldersView("grid")}
@@ -517,7 +517,7 @@ const ReceivePanel = forwardRef<ReceivePanelHandle, ReceivePanelProps>(function 
           <div
             className={
               foldersView === "grid"
-                ? "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
+                ? "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
                 : "space-y-2"
             }
           >
@@ -558,7 +558,7 @@ const ReceivePanel = forwardRef<ReceivePanelHandle, ReceivePanelProps>(function 
               </button>
             )}
 
-            <div className="flex items-center gap-1 rounded-lg bg-[#18191d] p-1 border border-[#262830]">
+            <div className="flex items-center gap-1 rounded-lg bg-[#18191d] p-1">
               <button
                 type="button"
                 onClick={() => setFilesView("grid")}
@@ -591,7 +591,7 @@ const ReceivePanel = forwardRef<ReceivePanelHandle, ReceivePanelProps>(function 
           <div
             className={
               filesView === "grid"
-                ? "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
+                ? "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
                 : "space-y-2"
             }
           >
@@ -628,7 +628,7 @@ const ReceivePanel = forwardRef<ReceivePanelHandle, ReceivePanelProps>(function 
             })}
           </div>
         ) : activeRoom ? (
-          <div className="rounded-2xl border border-[#262830] bg-[#16171c] p-8 text-center">
+          <div className="rounded-2xl bg-[#16171c] p-8 text-center">
             <p className="text-xs text-zinc-300 font-mono">
               Connected to room {activeRoom}. Waiting for sender to stream files…
             </p>
@@ -637,7 +637,7 @@ const ReceivePanel = forwardRef<ReceivePanelHandle, ReceivePanelProps>(function 
             </p>
           </div>
         ) : (
-          <div className="rounded-2xl border border-[#262830] bg-[#16171c] p-8 text-center">
+          <div className="rounded-2xl bg-[#16171c] p-8 text-center">
             <p className="text-xs text-zinc-400">
               Enter a 6-character room code above or scan a sender&apos;s QR code to receive files.
             </p>

@@ -2,6 +2,7 @@
 
 import { CheckCircle2, Download, AlertTriangle, ShieldCheck, EyeOff, X } from "lucide-react";
 
+import { FileTypeIcon } from "@/app/components/CategoryIcon";
 import ProgressBar from "@/app/components/ProgressBar";
 import { getFileBadgeInfo } from "@/lib/privacy";
 import { formatBytes, formatEta, formatSpeed } from "@/lib/transfer";
@@ -37,7 +38,7 @@ function WireframePreview({
 }) {
   if (previewUrl) {
     return (
-      <div className="mt-3 h-16 w-full overflow-hidden rounded-lg border border-white/[0.04] bg-[#131418]">
+      <div className="mt-3 h-20 w-full overflow-hidden rounded-lg bg-[#131418]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={previewUrl}
@@ -116,7 +117,8 @@ export default function FileCard({
   isTransferring = false,
 }: FileCardProps) {
   const badge = getFileBadgeInfo(name, mime);
-  const showProgress = typeof progressPct === "number" && (isTransferring || progressPct > 0) && !completed;
+  const showProgress =
+    typeof progressPct === "number" && (isTransferring || progressPct > 0) && !completed;
 
   const integrityBadge = completed ? (
     checksumMatched === false ? (
@@ -132,14 +134,10 @@ export default function FileCard({
 
   if (viewMode === "list") {
     return (
-      <div className="rounded-xl border border-[#262830] bg-[#1a1b20] px-3.5 py-2.5 transition hover:border-[#343744]">
+      <div className="rounded-xl bg-[#18191e] px-3.5 py-2.5 transition hover:bg-[#1e2027]">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div
-              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[10px] font-bold tracking-tight ${badge.bgClass} ${badge.textClass}`}
-            >
-              {badge.code}
-            </div>
+            <FileTypeIcon badge={badge} className="h-5 w-5" />
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <span className="truncate text-xs font-medium text-zinc-100">{name}</span>
@@ -176,7 +174,7 @@ export default function FileCard({
               <button
                 type="button"
                 onClick={onSave}
-                className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-300 hover:bg-emerald-500/20 transition"
+                className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/15 px-2.5 py-1 text-[11px] font-medium text-emerald-300 hover:bg-emerald-500/25 transition"
               >
                 <Download className="h-3 w-3" /> Save
               </button>
@@ -186,7 +184,7 @@ export default function FileCard({
                 type="button"
                 onClick={onRemove}
                 aria-label={`Remove ${name}`}
-                className="rounded-md p-1 text-zinc-500 hover:bg-[#252730] hover:text-zinc-200 transition"
+                className="p-1 text-zinc-500 hover:text-zinc-200 transition"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -206,15 +204,11 @@ export default function FileCard({
   }
 
   return (
-    <div className="group flex flex-col justify-between rounded-xl border border-[#262830] bg-[#1a1b20] p-3.5 transition hover:border-[#343744]">
+    <div className="group flex flex-col justify-between rounded-xl bg-[#18191e] p-3.5 transition hover:bg-[#1e2027]">
       <div>
         <div className="flex items-start justify-between gap-2.5">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div
-              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[11px] font-bold tracking-tight ${badge.bgClass} ${badge.textClass}`}
-            >
-              {badge.code}
-            </div>
+            <FileTypeIcon badge={badge} className="h-5 w-5" />
             <div className="min-w-0">
               <p className="truncate text-xs font-medium text-zinc-100" title={name}>
                 {name}
@@ -230,7 +224,7 @@ export default function FileCard({
               type="button"
               onClick={onRemove}
               aria-label={`Remove ${name}`}
-              className="rounded-md p-1 text-zinc-500 opacity-80 hover:bg-[#252730] hover:text-zinc-200 hover:opacity-100 transition shrink-0"
+              className="p-1 text-zinc-500 opacity-80 hover:text-zinc-200 hover:opacity-100 transition shrink-0"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -249,16 +243,16 @@ export default function FileCard({
               </span>
             )}
             {metadataStripped && (
-              <span className="inline-flex items-center gap-1 rounded bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-mono text-emerald-400">
-                <ShieldCheck className="h-2.5 w-2.5" /> EXIF clean
+              <span className="inline-flex items-center gap-1 text-[10px] font-mono text-emerald-400">
+                <ShieldCheck className="h-3 w-3" /> EXIF clean
               </span>
             )}
             {anonymizedName && (
               <span
-                className="inline-flex items-center gap-1 rounded bg-violet-500/10 px-1.5 py-0.5 text-[10px] font-mono text-violet-300 truncate max-w-[140px]"
+                className="inline-flex items-center gap-1 text-[10px] font-mono text-violet-300 truncate max-w-[140px]"
                 title={`Sent as ${anonymizedName}`}
               >
-                <EyeOff className="h-2.5 w-2.5" /> {anonymizedName}
+                <EyeOff className="h-3 w-3" /> {anonymizedName}
               </span>
             )}
           </div>
@@ -279,7 +273,7 @@ export default function FileCard({
               <button
                 type="button"
                 onClick={onSave}
-                className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-300 hover:bg-emerald-500/20 transition"
+                className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/15 px-2 py-0.5 text-[11px] font-medium text-emerald-300 hover:bg-emerald-500/25 transition"
               >
                 <Download className="h-3 w-3" /> Save
               </button>

@@ -42,22 +42,22 @@ export default function QRCodeModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="fixed inset-0 bg-black/75 backdrop-blur-sm" onClick={onClose} />
 
-      <div className="relative w-full max-w-xs rounded-2xl border border-[#262830] bg-[#18191d] p-5 shadow-2xl">
-        <div className="flex items-center justify-between pb-3 border-b border-[#262830]">
+      <div className="relative w-full max-w-xs rounded-2xl bg-[#18191d] p-5 shadow-2xl">
+        <div className="flex items-center justify-between pb-2">
           <span className="text-xs font-semibold text-zinc-100">
             Room QR & Direct Link
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md p-1 text-zinc-500 hover:bg-[#23252d] hover:text-zinc-200 transition"
+            className="p-1 text-zinc-500 hover:text-zinc-200 transition"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <div className="my-4 flex flex-col items-center">
-          <div className="rounded-xl border border-[#262830] bg-white p-3">
+          <div className="rounded-xl bg-white p-3">
             <QRCodeSVG
               value={shareUrl}
               size={160}

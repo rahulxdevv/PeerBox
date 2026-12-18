@@ -19,32 +19,37 @@ export default function Navbar({
   onOpenSecurity,
 }: NavbarProps) {
   const getStatusPill = () => {
-    if (encrypted || connectionState === "encrypted" || connectionState === "transferring" || connectionState === "completed") {
+    if (
+      encrypted ||
+      connectionState === "encrypted" ||
+      connectionState === "transferring" ||
+      connectionState === "completed"
+    ) {
       return (
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-300">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-300">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-          <span>E2EE {latencyMs !== null ? `· ${latencyMs}ms` : "Active"}</span>
+          <span>E2EE {latencyMs !== null ? `${latencyMs}ms` : "Active"}</span>
         </span>
       );
     }
     if (connectionState === "waiting") {
       return (
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-[11px] font-medium text-amber-300">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-2.5 py-1 text-[11px] font-medium text-amber-300">
           <span className="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse" />
-          <span>Waiting for peer</span>
+          <span>Waiting</span>
         </span>
       );
     }
     if (connectionState === "connecting" || connectionState === "handshaking") {
       return (
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 bg-[#202229] px-2.5 py-1 text-[11px] text-zinc-300">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#202229] px-2.5 py-1 text-[11px] text-zinc-300">
           <span className="h-1.5 w-1.5 rounded-full bg-zinc-400 animate-pulse" />
           <span>Connecting…</span>
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#262830] bg-[#1a1b20] px-2.5 py-1 text-[11px] text-zinc-400">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1a1b20] px-2.5 py-1 text-[11px] text-zinc-400">
         <span className="h-1.5 w-1.5 rounded-full bg-zinc-500" />
         <span>P2P Ready</span>
       </span>
@@ -52,31 +57,28 @@ export default function Navbar({
   };
 
   return (
-    <header className="w-full border-b border-[#262830] bg-[#15161a]/95 backdrop-blur-sm">
-      <div className="flex h-14 items-center justify-between px-4 sm:px-6">
+    <header className="w-full bg-[#16171b]">
+      <div className="flex h-14 items-center justify-between gap-3 px-4 sm:px-6">
         <div className="flex items-center gap-3 min-w-0">
           <a
             href="/"
             className="flex items-center gap-2 font-semibold text-zinc-100 text-sm tracking-tight hover:text-white transition shrink-0"
           >
-            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">
-              <Lock className="h-3.5 w-3.5" />
-            </span>
+            <Lock className="h-4 w-4 text-emerald-400" />
             <span>peerbox</span>
           </a>
-          <span className="hidden sm:inline text-zinc-600 text-xs">/</span>
-          <span className="hidden md:inline truncate text-xs text-zinc-400 font-mono">
+          <span className="hidden md:inline truncate text-xs text-zinc-500 font-mono">
             {statusMessage}
           </span>
         </div>
 
-        <div className="flex items-center gap-2.5 text-xs shrink-0">
+        <div className="flex items-center gap-2 text-xs shrink-0">
           {getStatusPill()}
 
           <button
             type="button"
             onClick={onOpenSecurity}
-            className="flex items-center gap-1.5 rounded-lg border border-[#262830] bg-[#1e2027] px-2.5 py-1.5 text-zinc-200 hover:border-emerald-500/40 hover:text-white transition"
+            className="flex items-center gap-1.5 rounded-lg bg-[#202229] px-2.5 py-1.5 text-zinc-200 hover:bg-[#272a33] hover:text-white transition"
           >
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
             <span>Audit</span>
@@ -86,7 +88,7 @@ export default function Navbar({
             href="https://github.com/rahulxdevv/PeerBox"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 rounded-lg border border-[#262830] bg-[#1e2027] px-2.5 py-1.5 text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 transition"
+            className="flex items-center gap-1.5 rounded-lg bg-[#202229] px-2.5 py-1.5 text-zinc-400 hover:text-zinc-100 hover:bg-[#272a33] transition"
             title="View on GitHub"
           >
             <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24">

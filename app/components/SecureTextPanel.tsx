@@ -64,9 +64,9 @@ export default function SecureTextPanel({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#262830] bg-[#18191e] px-4 py-3">
-        <div className="flex items-center gap-2">
-          <Lock className="h-4 w-4 text-emerald-400" />
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#18191e] px-4 py-3">
+        <div className="flex items-center gap-2.5">
+          <Lock className="h-4 w-4 text-emerald-400 shrink-0" />
           <div>
             <p className="text-xs font-medium text-zinc-100">Encrypted notes & clipboard sync</p>
             <p className="text-[11px] text-zinc-500">
@@ -76,7 +76,7 @@ export default function SecureTextPanel({
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1.5 rounded-xl border border-[#262830] bg-[#131418] px-2.5 py-1.5 text-[11px]">
+          <div className="flex items-center gap-1.5 rounded-xl bg-[#131418] px-2.5 py-1.5 text-[11px]">
             <Flame className="h-3.5 w-3.5 text-amber-400" />
             <select
               value={burnAfterSeconds}
@@ -106,7 +106,7 @@ export default function SecureTextPanel({
       </div>
 
       {/* Messages list */}
-      <div className="rounded-2xl border border-[#262830] bg-[#16171c] p-4 min-h-[220px] max-h-[340px] overflow-y-auto space-y-2.5">
+      <div className="rounded-2xl bg-[#16171c] p-4 min-h-[240px] max-h-[420px] overflow-y-auto space-y-2.5">
         {messages.length === 0 ? (
           <div className="flex h-44 flex-col items-center justify-center text-center gap-1.5">
             <p className="text-xs text-zinc-400 font-mono">
@@ -128,7 +128,7 @@ export default function SecureTextPanel({
             return (
               <div
                 key={msg.id}
-                className="flex items-start justify-between gap-3 rounded-xl border border-[#262830] bg-[#1a1b20] p-3"
+                className="flex items-start justify-between gap-3 rounded-xl bg-[#1a1b20] p-3"
               >
                 <div className="flex-1 min-w-0">
                   <p className="font-mono text-xs text-zinc-100 whitespace-pre-wrap break-all leading-relaxed">

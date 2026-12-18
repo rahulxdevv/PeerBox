@@ -38,12 +38,10 @@ export default function SecurityDrawer({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="fixed inset-0 bg-black/75 backdrop-blur-sm" onClick={onClose} />
 
-      <div className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-[#262830] bg-[#18191d] p-5 shadow-2xl">
-        <div className="flex items-center justify-between pb-3 border-b border-[#262830]">
+      <div className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-[#18191d] p-5 shadow-2xl">
+        <div className="flex items-center justify-between pb-3">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
-              <ShieldCheck className="h-4 w-4" />
-            </span>
+            <ShieldCheck className="h-5 w-5 text-emerald-400 shrink-0" />
             <div>
               <h3 className="text-sm font-semibold text-zinc-100">
                 Privacy & Security Audit
@@ -56,14 +54,14 @@ export default function SecurityDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md p-1 text-zinc-500 hover:bg-[#23252d] hover:text-zinc-200 transition"
+            className="p-1 text-zinc-500 hover:text-zinc-200 transition"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Short authentication string */}
-        <div className="my-4 rounded-xl border border-[#262830] bg-[#131418] p-3.5 space-y-2.5">
+        <div className="my-3 rounded-xl bg-[#131418] p-3.5 space-y-2.5">
           <div className="flex items-center justify-between text-xs">
             <span className="text-zinc-400 font-mono text-[11px]">Safety code (SAS)</span>
             <span className={`font-mono text-[11px] ${encrypted ? "text-emerald-400" : "text-zinc-500"}`}>
@@ -73,7 +71,7 @@ export default function SecurityDrawer({
 
           {fingerprint ? (
             <div className="space-y-3 pt-1">
-              <div className="flex items-center justify-center gap-4 py-2.5 rounded-xl bg-[#1a1b20] border border-[#262830]">
+              <div className="flex items-center justify-center gap-4 py-2.5 rounded-xl bg-[#1a1b20]">
                 {fingerprint.emojis.map((emoji, idx) => (
                   <span key={idx} className="text-xl">
                     {emoji}
@@ -103,7 +101,7 @@ export default function SecurityDrawer({
 
         {/* Live Zero-Trace Storage Audit */}
         {audit && (
-          <div className="mb-4 rounded-xl border border-[#262830] bg-[#131418] p-3.5 space-y-2.5">
+          <div className="mb-3 rounded-xl bg-[#131418] p-3.5 space-y-2.5">
             <div className="flex items-center justify-between">
               <span className="font-mono text-[11px] text-zinc-300">
                 Zero-Trace Browser Audit
@@ -116,19 +114,19 @@ export default function SecurityDrawer({
             </div>
 
             <div className="grid grid-cols-3 gap-2 text-center font-mono">
-              <div className="rounded-lg border border-[#262830] bg-[#1a1b20] p-2">
+              <div className="rounded-lg bg-[#1a1b20] p-2">
                 <span className="block text-xs font-semibold text-emerald-400">
                   {audit.localStorageKeys}
                 </span>
                 <span className="text-[10px] text-zinc-500">localStorage</span>
               </div>
-              <div className="rounded-lg border border-[#262830] bg-[#1a1b20] p-2">
+              <div className="rounded-lg bg-[#1a1b20] p-2">
                 <span className="block text-xs font-semibold text-emerald-400">
                   {audit.sessionStorageKeys}
                 </span>
                 <span className="text-[10px] text-zinc-500">sessionStorage</span>
               </div>
-              <div className="rounded-lg border border-[#262830] bg-[#1a1b20] p-2">
+              <div className="rounded-lg bg-[#1a1b20] p-2">
                 <span className="block text-xs font-semibold text-emerald-400">
                   {audit.cookiesCount}
                 </span>
@@ -146,7 +144,7 @@ export default function SecurityDrawer({
 
         {/* Technical specs table */}
         <div className="space-y-2 text-xs">
-          <div className="rounded-xl border border-[#262830] bg-[#131418] p-3 space-y-1">
+          <div className="rounded-xl bg-[#131418] p-3 space-y-1">
             <span className="font-mono text-[11px] text-zinc-200 block">
               Asymmetric Key Agreement & Derivation
             </span>
@@ -155,7 +153,7 @@ export default function SecurityDrawer({
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#262830] bg-[#131418] p-3 space-y-1">
+          <div className="rounded-xl bg-[#131418] p-3 space-y-1">
             <span className="font-mono text-[11px] text-zinc-200 block">
               Authenticated Encryption & Integrity
             </span>
@@ -164,7 +162,7 @@ export default function SecurityDrawer({
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#262830] bg-[#131418] p-3 space-y-1">
+          <div className="rounded-xl bg-[#131418] p-3 space-y-1">
             <span className="font-mono text-[11px] text-zinc-200 block">
               Client-Side Privacy Sanitization
             </span>
@@ -174,7 +172,7 @@ export default function SecurityDrawer({
           </div>
         </div>
 
-        <div className="mt-4 pt-3 border-t border-[#262830] flex items-center justify-between gap-2">
+        <div className="mt-4 pt-2 flex items-center justify-between gap-2">
           {onPanicWipe ? (
             <button
               type="button"
